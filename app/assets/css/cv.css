@@ -1,0 +1,107 @@
+.cv-sheet {
+  /* กระดาษเป็นสีขาวเสมอ แม้เว็บอยู่ใน dark mode */
+  --muted: #56645f;
+  color: #15211f;
+  color-scheme: light;
+  width: 100%;
+  max-width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 10.5pt;
+  line-height: 1.5;
+  box-shadow: 0 2px 24px rgb(21 33 31 / 0.14);
+  overflow-wrap: anywhere;
+}
+.cv-margin { height: 14mm; }
+.cv-sheet thead td, .cv-sheet tfoot td { height: 14mm; padding: 0; }
+.cv-body { padding: 0 clamp(6mm, 5vw, 16mm); vertical-align: top; }
+.cv-head { display: flex; justify-content: space-between; gap: 8mm; }
+.cv-sheet h1 { font-size: 24pt; font-weight: 700; line-height: 1.2; color: var(--color-pen-800); }
+.cv-headline { font-size: 12.5pt; }
+.cv-contacts { display: flex; flex-wrap: wrap; column-gap: 5mm; color: var(--muted); font-size: 9.5pt; }
+.cv-photo { width: 28mm; height: 28mm; border-radius: 50%; object-fit: cover; flex: none; }
+.cv-sheet section { margin-top: 6mm; }
+.cv-sheet h2 {
+  margin-bottom: 2.5mm;
+  border-bottom: 1.5px solid var(--color-pen-700);
+  font-size: 12pt;
+  font-weight: 700;
+  color: var(--color-pen-700);
+  break-after: avoid;
+}
+.cv-sheet h3 { font-weight: 600; }
+.cv-sheet article { break-inside: avoid; }
+.cv-sheet article + article { margin-top: 3.5mm; }
+.cv-sheet ul { list-style: disc; padding-left: 5mm; }
+.cv-row { display: flex; justify-content: space-between; align-items: baseline; gap: 5mm; }
+.cv-row > span, .cv-row > a { flex: none; color: var(--muted); font-size: 9.5pt; }
+.cv-muted { color: var(--muted); font-size: 9.5pt; }
+.cv-pre { white-space: pre-line; }
+
+/* สวิตช์ "แบบกระชับ": ตัวเล็กลง ระยะห่างน้อยลง และไม่แสดงแท็กเทคโนโลยี */
+.cv-compact { font-size: 9.5pt; line-height: 1.38; }
+.cv-compact .cv-margin, .cv-compact thead td, .cv-compact tfoot td { height: 10mm; }
+.cv-compact h1 { font-size: 20pt; }
+.cv-compact .cv-headline { font-size: 11pt; }
+.cv-compact section { margin-top: 3.5mm; }
+.cv-compact h2 { margin-bottom: 1.5mm; font-size: 11pt; }
+.cv-compact article + article { margin-top: 2mm; }
+
+/* กระดาษความกว้างคงที่ (แบบแถบข้างและหน้าเดียว) */
+.cv-frame { min-width: 0; overflow: hidden; }
+.cv-paper { width: 210mm; margin: 0 auto; }
+.cv-side-fill { display: none; }
+
+/* แบบแถบข้าง */
+.cv-sidebar { table-layout: fixed; }
+.cv-side-col { width: 66mm; }
+.cv-sidebar .cv-side { background: var(--color-pen-50); }
+.cv-sidebar tbody td { vertical-align: top; }
+.cv-sidebar tbody td.cv-side { padding: 0 7mm; font-size: 0.92em; }
+.cv-main { padding: 0 12mm 0 9mm; }
+.cv-sidebar .cv-photo { display: block; width: 36mm; height: 36mm; margin: 0 auto 6mm; }
+.cv-sidebar .cv-contacts { display: block; color: inherit; font-size: inherit; }
+.cv-sidebar .cv-side h2 { border-bottom-width: 1px; font-size: 1.15em; }
+.cv-sidebar .cv-side section { margin-top: 6mm; }
+.cv-group + .cv-group { margin-top: 2mm; }
+.cv-sidebar .cv-side .cv-row { display: block; }
+.cv-sidebar .cv-main h2 { border-bottom-color: var(--color-pen-200); }
+.cv-sidebar .cv-main > h1 { font-size: 26pt; }
+.cv-sidebar.cv-compact .cv-main > h1 { font-size: 22pt; }
+
+/* แบบหน้าเดียว: ทุกระยะเป็น em เพื่อให้ย่อพร้อมตัวอักษร */
+.cv-onepage { line-height: 1.36; }
+.cv-onepage .cv-margin, .cv-onepage thead td, .cv-onepage tfoot td { height: 9mm; }
+.cv-onepage .cv-body { padding: 0 11mm; }
+.cv-fit { display: flow-root; }
+.cv-onepage .cv-head { align-items: center; justify-content: flex-start; gap: 1.2em; padding-bottom: 0.9em; border-bottom: 2px solid var(--color-pen-700); }
+.cv-onepage .cv-photo { width: 5.6em; height: 5.6em; }
+.cv-who { flex: 1; min-width: 0; }
+.cv-onepage h1 { font-size: 2.1em; }
+.cv-onepage .cv-headline { font-size: 1.15em; }
+.cv-onepage .cv-contacts { display: block; max-width: 45%; text-align: right; font-size: 0.9em; }
+.cv-onepage section { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); column-gap: 1em; margin-top: 0; padding: 0.7em 0; }
+.cv-onepage section + section { border-top: 1px solid #d8dfdc; }
+.cv-onepage h2 { margin: 0; border: 0; font-size: 1em; }
+.cv-onepage article + article { margin-top: 0.55em; }
+.cv-onepage ul { padding-left: 1.4em; }
+.cv-onepage .cv-row { gap: 1em; }
+.cv-onepage .cv-row > span, .cv-onepage .cv-row > a, .cv-onepage .cv-muted { font-size: 0.9em; }
+
+@page { size: A4; margin: 0; }
+
+@media print {
+  html, html.dark { background: #fff; color-scheme: light; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body, html.dark body { background: transparent; }
+  .no-print, #nuxt-devtools-container { display: none !important; }
+  .cv-desk { padding: 0 !important; background: transparent !important; min-height: 0 !important; }
+  .cv-sheet { max-width: none; min-height: 0; box-shadow: none; }
+  .cv-classic .cv-body { padding: 0 16mm; }
+  .cv-frame { overflow: visible; }
+  .cv-paper { zoom: 1 !important; margin: 0; }
+  .cv-sidebar { position: relative; z-index: 1; background: transparent; }
+  .cv-sidebar .cv-side { background: transparent; }
+  .cv-side-fill { display: block; position: fixed; top: 0; bottom: 0; left: 0; width: 66mm; background: var(--color-pen-50); }
+}

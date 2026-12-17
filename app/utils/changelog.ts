@@ -21,6 +21,13 @@ export const RELEASES: Release[] = [
       { type: 'new', text: { th: 'ลิงก์ portfolio ของแต่ละคนที่ /u/ชื่อ และเปลี่ยนชื่อลิงก์ได้', en: 'A personal portfolio link at /u/name that you can rename' } },
       { type: 'new', text: { th: 'หน้าแรกแนะนำบริการ', en: 'New home page introducing the service' } },
       { type: 'new', text: { th: 'หน้าเวอร์ชันและรายการอัปเดตเป็นหน้าแรกของส่วนแก้ไขข้อมูล', en: 'Version and release notes page as the first admin screen' } },
+      { type: 'new', text: { th: 'เลือกรูปแบบหน้า portfolio และ CV ได้อย่างละ 3 แบบ พร้อมดูตัวอย่างก่อนใช้', en: 'Three portfolio and three CV templates, with a preview before you switch' } },
+      { type: 'new', text: { th: 'นโยบายความเป็นส่วนตัว ดาวน์โหลดข้อมูลของตัวเอง และลบบัญชี', en: 'Privacy policy, download of your own data and account deletion' } },
+      { type: 'new', text: { th: 'นำเข้าข้อมูลจาก CV เดิม (PDF หรือข้อความ) อ่านในเครื่องของคุณ ไม่ใช้ AI', en: 'Import from an existing CV (PDF or text), read on your own device without AI' } },
+      { type: 'new', text: { th: 'ดาวน์โหลด CV เป็น PDF ที่สร้างจาก server', en: 'Download your CV as a PDF made on the server' } },
+      { type: 'new', text: { th: 'อัปโหลดรูปโปรไฟล์และรูปผลงาน', en: 'Upload profile and project images' } },
+      { type: 'new', text: { th: 'เลือกเปิดหรือปิดหน้า portfolio ต่อคนอื่นได้', en: 'Choose whether others can see your portfolio page' } },
+      { type: 'new', text: { th: 'ถังขยะ: กู้คืนรายการหรือบัญชีที่ลบได้ภายใน 30 วัน', en: 'Trash: restore deleted items or your account within 30 days' } },
     ],
   },
   {

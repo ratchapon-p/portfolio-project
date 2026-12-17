@@ -17,6 +17,10 @@ export default defineOAuthGoogleEventHandler({
       return sendRedirect(event, '/login?error=server')
     }
     if ('error' in result) return sendRedirect(event, `/login?error=${result.error}`)
+    if ('restore' in result) {
+      await askRestore(event, result.restore)
+      return sendRedirect(event, '/restore')
+    }
     await signIn(event, result.user)
     return sendRedirect(event, '/admin')
   },

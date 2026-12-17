@@ -8,16 +8,21 @@ const { lang, t } = useLang()
 const { clear, user } = useUserSession()
 
 // ไม่ระบุ ?s= คือหน้าแรกหลังเข้าระบบ แสดงเวอร์ชันและรายการอัปเดต
-const current = computed<SectionKey | 'profile' | 'overview' | 'account'>(() => {
-  const s = route.query.s as SectionKey | 'profile' | 'account'
-  if (s === 'profile' || s === 'account') return s
-  return SECTION_KEYS.includes(s) ? s : 'overview'
+type Page = 'profile' | 'account' | 'design' | 'import' | 'trash'
+const PAGES: string[] = ['profile', 'account', 'design', 'import', 'trash']
+const current = computed<SectionKey | Page | 'overview'>(() => {
+  const s = String(route.query.s ?? '')
+  if (PAGES.includes(s)) return s as Page
+  return SECTION_KEYS.includes(s as SectionKey) ? s as SectionKey : 'overview'
 })
 
 const menu = computed(() => [
   { key: 'overview', label: t.value.overview },
   { key: 'profile', label: t.value.profile },
   ...SECTION_KEYS.map(key => ({ key, label: SECTIONS[key].label[lang.value] })),
+  { key: 'design', label: t.value.templates },
+  { key: 'import', label: t.value.importCv },
+  { key: 'trash', label: t.value.trash },
   { key: 'account', label: t.value.account },
 ])
 const title = computed(() => current.value === 'overview'
@@ -65,6 +70,9 @@ useHead({ title: () => `${t.value.edit}: ${title.value}` })
           <VersionOverview v-if="current === 'overview'" />
           <ProfileForm v-else-if="current === 'profile'" />
           <AccountForm v-else-if="current === 'account'" />
+          <TemplatePicker v-else-if="current === 'design'" />
+          <CvImport v-else-if="current === 'import'" />
+          <TrashList v-else-if="current === 'trash'" />
           <SectionEditor v-else :section="current" />
           <template #fallback>
             <p class="text-(--muted)">{{ t.loading }}</p>

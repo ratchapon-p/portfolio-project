@@ -1,12 +1,12 @@
 import { PROFILE_FIELDS, SECTION_KEYS, SECTIONS, type Item, type Profile, type Resume, type SectionKey } from '../../shared/sections'
 
 export function toItem(doc: any): Item {
-  const { _id, __v, createdAt, updatedAt, order, userId, ...rest } = doc
+  const { _id, __v, createdAt, updatedAt, order, userId, deletedAt, ...rest } = doc
   return { ...rest, id: String(_id) } as Item
 }
 
 export async function listItems(userId: string, key: SectionKey, filter: Record<string, unknown> = {}) {
-  const docs = await sectionModel(key).find({ ...filter, userId }).sort({ order: 1, createdAt: -1 }).lean()
+  const docs = await sectionModel(key).find({ ...filter, userId, deletedAt: null }).sort({ order: 1, createdAt: -1 }).lean()
   return docs.map(toItem)
 }
 

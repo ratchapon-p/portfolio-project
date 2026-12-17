@@ -9,7 +9,8 @@ export default defineEventHandler(async (event) => {
     visible: z.boolean(),
     showInCv: z.boolean(),
   }))
-  const updated: any = await sectionModel(key).findOneAndUpdate({ _id: id, userId: user.id }, data, { returnDocument: 'after' }).lean()
+  const updated: any = await sectionModel(key).findOneAndUpdate({ _id: id, userId: user.id, deletedAt: null }, data, { returnDocument: 'after' }).lean()
   if (!updated) throw createError({ statusCode: 404, statusMessage: 'Not found' })
+  if (key === 'projects') await cleanupImages(user.id)
   return toItem(updated)
 })

@@ -11,6 +11,8 @@ export function formatMonth(value: string, lang: Lang = 'en') {
 
 export function formatPeriod(start: string, end: string, lang: Lang = 'en') {
   if (!start) return formatMonth(end, lang)
+  // เริ่มและจบเดือนหรือปีเดียวกัน แสดงครั้งเดียว ไม่เขียนเป็น "2023 – 2023"
+  if (start === end) return formatMonth(start, lang)
   const until = end ? formatMonth(end, lang) : (lang === 'th' ? 'ปัจจุบัน' : 'Present')
   return `${formatMonth(start, lang)} – ${until}`
 }

@@ -16,7 +16,12 @@ FROM node:24-alpine AS runtime
 WORKDIR /app
 ENV NODE_ENV=production \
     HOST=0.0.0.0 \
-    PORT=3000
+    PORT=3000 \
+    CHROME_PATH=/usr/bin/chromium-browser
+
+# Chrome สำหรับสร้าง CV เป็น PDF บน server ทำให้ image ใหญ่ขึ้นหลายร้อย MB
+# บรรทัดนี้รันบนสถาปัตยกรรมปลายทาง ถ้า build บน Mac ชิป Apple จะจำลอง CPU และช้าลงบ้าง
+RUN apk add --no-cache chromium ttf-freefont
 
 COPY --from=build --chown=node:node /app/.output ./.output
 

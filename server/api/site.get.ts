@@ -5,7 +5,7 @@ export default defineEventHandler(async (event) => {
   try {
     await connectDb()
     const owner: any = await userModel().findOne({ isOwner: true }).lean()
-    example = owner?.username ?? null
+    example = owner && !owner.deletedAt && owner.isPublic !== false ? owner.username : null
   }
   catch {
     // หน้าแรกต้องเปิดได้แม้ฐานข้อมูลล่ม แค่ไม่มีลิงก์ตัวอย่าง
@@ -15,5 +15,7 @@ export default defineEventHandler(async (event) => {
     google: Boolean(clientId && clientSecret),
     password: Boolean(process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD),
     signupOpen: signupOpen(),
+    controller: controllerName(),
+    contact: contactEmail(),
   }
 })

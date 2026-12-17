@@ -27,6 +27,16 @@ async function save() {
   }
 }
 
+async function setPublic(value: boolean) {
+  try {
+    data.value = await $fetch<Account>('/api/me', { method: 'PUT', body: { isPublic: value } })
+    notify.success(t.value.publicSaved)
+  }
+  catch (e) {
+    notify.fail(e, t.value.saveFailed)
+  }
+}
+
 async function copy() {
   try {
     await navigator.clipboard.writeText(link.value)
@@ -43,6 +53,13 @@ async function copy() {
   <div v-else class="space-y-8">
     <p>{{ t.accountEmail }} <span class="font-semibold break-all">{{ data?.email }}</span></p>
 
+    <USwitch
+      :model-value="data?.isPublic"
+      :label="t.publicPage"
+      :description="data?.isPublic ? t.publicOn : t.publicOff"
+      @update:model-value="setPublic"
+    />
+
     <div class="flex flex-wrap items-center gap-3">
       <NuxtLink :to="`/u/${data?.username}`" class="break-all underline underline-offset-4">{{ link }}</NuxtLink>
       <UButton size="sm" color="neutral" variant="outline" icon="i-lucide-copy" @click="copy">{{ t.copyLink }}</UButton>
@@ -56,5 +73,7 @@ async function copy() {
       </UFormField>
       <UButton type="submit" :loading="saving">{{ t.saveUsername }}</UButton>
     </form>
+
+    <AccountData v-if="data" :username="data.username" :is-owner="data.isOwner" />
   </div>
 </template>

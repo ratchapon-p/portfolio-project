@@ -32,7 +32,10 @@ useSeoMeta({ title: () => `Portfolio + CV | ${t.value.heroTitle}`, description: 
               </UButton>
               <NuxtLink v-if="site?.example" :to="`/u/${site.example}`" class="underline underline-offset-4">{{ t.seeExample }}</NuxtLink>
             </div>
-            <p v-if="!signedIn" class="mt-4 text-sm text-pen-200">{{ site?.signupOpen ? t.privacyNote : t.signupClosed }}</p>
+            <p v-if="!signedIn" class="mt-4 text-sm text-pen-200">
+              {{ site?.signupOpen ? t.privacyNote : t.signupClosed }}
+              <NuxtLink to="/privacy" class="underline underline-offset-4">{{ t.privacy }}</NuxtLink>
+            </p>
           </div>
 
           <!-- ข้อมูลชุดเดียวกันในสองรูปแบบ: หน้าเว็บ (หลัง) และ CV ขนาด A4 (หน้า) -->
@@ -71,5 +74,9 @@ useSeoMeta({ title: () => `Portfolio + CV | ${t.value.heroTitle}`, description: 
         </li>
       </ol>
     </main>
+
+    <footer class="mx-auto max-w-5xl border-t border-(--line) px-6 py-6 text-sm">
+      <NuxtLink to="/privacy" class="underline underline-offset-4">{{ t.privacy }}</NuxtLink>
+    </footer>
   </div>
 </template>

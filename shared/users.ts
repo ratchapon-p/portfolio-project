@@ -8,6 +8,8 @@ export const isValidUsername = (value: string) => USERNAME_PATTERN.test(value) &
 export interface Account {
   username: string
   email: string
+  isOwner: boolean
+  isPublic: boolean
 }
 
 export interface SessionUser {

@@ -4,6 +4,8 @@ services:
     image: localhost:5000/portfolio-project:1.0.3
     container_name: portfolio
     restart: unless-stopped
+    # ให้มีตัวเก็บ process ลูกของ Chrome ที่จบแล้ว
+    init: true
     ports:
       # เปิดเฉพาะในเครื่อง ให้ nginx บน server เรียกเท่านั้น
       - "127.0.0.1:3000:3000"

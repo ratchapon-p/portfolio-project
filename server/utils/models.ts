@@ -23,6 +23,12 @@ export function userModel() {
     username: { type: String, required: true, unique: true },
     name: { type: String, default: '' },
     isOwner: { type: Boolean, default: false },
+    portfolioTemplate: { type: String, default: 'classic' },
+    cvTemplate: { type: String, default: 'classic' },
+    // เปิดหน้า /u/<ชื่อ> ให้คนอื่นดูหรือไม่ บัญชีเดิมที่ไม่มีช่องนี้ถือว่าเปิด
+    isPublic: { type: Boolean },
+    // มีค่าเมื่อเจ้าของลบบัญชี ลบถาวรหลัง TRASH_DAYS วัน
+    deletedAt: { type: Date },
   }, { timestamps: true, collection: 'users' })
   // บัญชีที่ยังไม่เคยเข้าด้วย Google ไม่มี googleId
   schema.index({ googleId: 1 }, { unique: true, partialFilterExpression: { googleId: { $exists: true } } })
@@ -36,6 +42,8 @@ export function sectionModel(key: SectionKey) {
     visible: { type: Boolean, default: true },
     showInCv: { type: Boolean, default: true },
     order: { type: Number, default: 0 },
+    // มีค่าเมื่ออยู่ในถังขยะ
+    deletedAt: { type: Date },
   }, { timestamps: true, collection: key })
   schema.index({ userId: 1, order: 1 })
   return model(key, schema)
@@ -46,4 +54,17 @@ export function profileModel() {
   // หนึ่งคนมีโปรไฟล์เดียว ข้อมูลเก่าที่ยังไม่มีเจ้าของไม่ถูกนับ
   schema.index({ userId: 1 }, { unique: true, partialFilterExpression: { userId: { $exists: true } } })
   return model('profile', schema)
+}
+
+export function imageModel() {
+  const schema = new Schema({
+    userId: owner,
+    mime: { type: String, required: true },
+    size: { type: Number, required: true },
+    data: { type: Buffer, required: true },
+    // มีค่าเมื่อไม่มีข้อมูลใดใช้รูปนี้แล้ว ลบถาวรหลัง TRASH_DAYS วัน
+    deletedAt: { type: Date },
+  }, { timestamps: true, collection: 'images' })
+  schema.index({ userId: 1 })
+  return model('image', schema)
 }

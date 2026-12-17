@@ -2,6 +2,7 @@ import type { H3Event } from 'h3'
 import mongoose from 'mongoose'
 import { z } from 'zod'
 import { pickLang, SECTION_KEYS, type Field, type Lang, type SectionKey } from '../../shared/sections'
+import { IMAGE_PATH } from '../../shared/images'
 
 export function requestLang(event: H3Event): Lang {
   return pickLang(getCookie(event, 'lang'), getHeader(event, 'accept-language'))
@@ -25,6 +26,10 @@ function fieldSchema(field: Field, lang: Lang): z.ZodType {
   if (field.type === 'url') {
     // รับเฉพาะ http/https กันลิงก์แบบ javascript:
     return text.refine(v => v === '' || /^https?:\/\/\S+$/i.test(v), lang === 'th' ? `${label} ต้องขึ้นต้นด้วย http:// หรือ https://` : `${label} must start with http:// or https://`).default('')
+  }
+  if (field.type === 'image') {
+    // รูปที่อัปโหลดไว้ หรือลิงก์ http/https จากที่อื่น
+    return text.refine(v => v === '' || IMAGE_PATH.test(v) || /^https?:\/\/\S+$/i.test(v), lang === 'th' ? `${label} ไม่ถูกต้อง` : `${label} is not valid`).default('')
   }
   if (field.type === 'month') {
     return text.refine(v => v === '' || /^\d{4}(-(0[1-9]|1[0-2]))?$/.test(v), lang === 'th' ? `${label} ใช้รูปแบบ 2024-05 หรือ 2024` : `${label} must look like 2024-05 or 2024`).default('')

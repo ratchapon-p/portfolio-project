@@ -7,7 +7,7 @@
  */
 export type Lang = 'en' | 'th'
 export type Text = Record<Lang, string>
-export type FieldType = 'text' | 'textarea' | 'month' | 'url' | 'tags' | 'boolean'
+export type FieldType = 'text' | 'textarea' | 'month' | 'url' | 'image' | 'tags' | 'boolean'
 
 export interface Field {
   key: string
@@ -90,7 +90,7 @@ export const SECTIONS = {
       { key: 'tags', label: technologies, type: 'tags', help: commaSeparated },
       { key: 'url', label: { th: 'ลิงก์เว็บ', en: 'Website link' }, type: 'url', placeholder: 'https://' },
       { key: 'repoUrl', label: { th: 'ลิงก์ซอร์สโค้ด', en: 'Source code link' }, type: 'url', placeholder: 'https://' },
-      { key: 'imageUrl', label: { th: 'ลิงก์รูปภาพ', en: 'Image link' }, type: 'url', placeholder: 'https://' },
+      { key: 'imageUrl', label: { th: 'รูปภาพ', en: 'Image' }, type: 'image' },
     ]),
   },
   skills: {
@@ -160,7 +160,7 @@ export const PROFILE_FIELDS: Field[] = withThai([
   { key: 'website', label: { th: 'เว็บไซต์', en: 'Website' }, type: 'url', placeholder: 'https://' },
   { key: 'github', label: { th: 'GitHub', en: 'GitHub' }, type: 'url', placeholder: 'https://github.com/' },
   { key: 'linkedin', label: { th: 'LinkedIn', en: 'LinkedIn' }, type: 'url', placeholder: 'https://linkedin.com/in/' },
-  { key: 'photoUrl', label: { th: 'ลิงก์รูปโปรไฟล์', en: 'Profile photo link' }, type: 'url', placeholder: 'https://' },
+  { key: 'photoUrl', label: { th: 'รูปโปรไฟล์', en: 'Profile photo' }, type: 'image' },
 ])
 
 export interface Item {

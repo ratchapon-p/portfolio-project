@@ -47,7 +47,10 @@ useHead({ title: () => t.value.signIn })
 
     <template v-if="site?.google">
       <UButton href="/auth/google" external block size="lg" class="mt-8">{{ t.googleSignIn }}</UButton>
-      <p class="mt-3 text-sm text-(--muted)">{{ site.signupOpen ? t.privacyNote : t.signupClosed }}</p>
+      <p class="mt-3 text-sm text-(--muted)">
+        {{ site.signupOpen ? t.privacyNote : t.signupClosed }}
+        <NuxtLink to="/privacy" class="underline underline-offset-4">{{ t.privacy }}</NuxtLink>
+      </p>
     </template>
     <p v-else class="mt-6 text-sm text-(--muted)">{{ t.googleOff }}</p>
 
