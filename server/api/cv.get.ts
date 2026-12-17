@@ -1,4 +1,4 @@
 export default defineEventHandler(async (event) => {
-  await requireUserSession(event)
-  return getResume({ showInCv: true })
+  const user = await requireUser(event)
+  return getResume(user.id, { showInCv: true })
 })

@@ -37,17 +37,21 @@ try {
     serverSelectionTimeoutMS: 8000,
   })
   const db = mongoose.connection.db
+  // seed เป็นข้อมูลของเจ้าของระบบเท่านั้น ห้ามแตะข้อมูลของสมาชิกคนอื่น
+  // ถ้ายังไม่มีบัญชีเจ้าของ ข้อมูลจะยังไม่มี userId และถูกยกให้เจ้าของตอนเข้าระบบครั้งแรก
+  const owner = await db.collection('users').findOne({ isOwner: true })
+  const mine = owner ? { userId: owner._id } : { userId: { $exists: false } }
 
   for (const [name, docs] of [['profile', [profile]], ...sections]) {
     const collection = db.collection(name)
-    if (await collection.findOne({})) {
+    if (await collection.findOne(mine)) {
       if (!replace) {
         console.log(`ข้าม ${name}: มีข้อมูลอยู่แล้ว`)
         continue
       }
-      await collection.deleteMany({})
+      await collection.deleteMany(mine)
     }
-    await collection.insertMany(docs)
+    await collection.insertMany(docs.map(doc => (owner ? { ...doc, userId: owner._id } : doc)))
     console.log(`ใส่ ${name}: ${docs.length} รายการ`)
   }
 }

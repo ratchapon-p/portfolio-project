@@ -46,7 +46,7 @@ useHead({ title: () => data.value?.profile.name ? `${data.value.profile.name} - 
   <div class="cv-desk min-h-screen bg-(--desk) px-3 py-6">
     <div class="no-print mx-auto mb-6 max-w-[210mm] space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <UButton to="/admin" color="neutral" variant="ghost" icon="i-lucide-arrow-left">{{ t.editData }}</UButton>
+        <UButton to="/admin?s=profile" color="neutral" variant="ghost" icon="i-lucide-arrow-left">{{ t.editData }}</UButton>
         <div class="flex items-center gap-2">
           <SiteControls />
           <UButton icon="i-lucide-download" size="lg" @click="print">{{ t.savePdf }}</UButton>

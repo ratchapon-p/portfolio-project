@@ -1,8 +1,7 @@
 export default defineEventHandler(async (event) => {
-  await requireUserSession(event)
+  const user = await requireUser(event)
   const key = sectionParam(event)
-  const id = idParam(event)
-  await connectDb()
-  await sectionModel(key).findByIdAndDelete(id)
+  const deleted = await sectionModel(key).findOneAndDelete({ _id: idParam(event), userId: user.id })
+  if (!deleted) throw createError({ statusCode: 404, statusMessage: 'Not found' })
   return { ok: true }
 })

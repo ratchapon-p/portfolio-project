@@ -7,7 +7,7 @@ const bandClass = 'text-white hover:text-white hover:bg-white/15 active:bg-white
 
 <template>
   <div class="flex items-center gap-1">
-    <!-- <UButton
+    <UButton
       color="neutral"
       variant="ghost"
       icon="i-lucide-languages"
@@ -17,7 +17,7 @@ const bandClass = 'text-white hover:text-white hover:bg-white/15 active:bg-white
       @click="setLang(lang === 'th' ? 'en' : 'th')"
     >
       {{ lang === 'th' ? 'EN' : 'ไทย' }}
-    </UButton> -->
+    </UButton>
     <UColorModeButton :class="onBand ? bandClass : ''" />
   </div>
 </template>

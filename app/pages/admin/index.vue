@@ -5,18 +5,24 @@ definePageMeta({ middleware: 'auth' })
 
 const route = useRoute()
 const { lang, t } = useLang()
-const { clear } = useUserSession()
+const { clear, user } = useUserSession()
 
-const current = computed<SectionKey | 'profile'>(() => {
-  const s = route.query.s as SectionKey
-  return SECTION_KEYS.includes(s) ? s : 'profile'
+// ไม่ระบุ ?s= คือหน้าแรกหลังเข้าระบบ แสดงเวอร์ชันและรายการอัปเดต
+const current = computed<SectionKey | 'profile' | 'overview' | 'account'>(() => {
+  const s = route.query.s as SectionKey | 'profile' | 'account'
+  if (s === 'profile' || s === 'account') return s
+  return SECTION_KEYS.includes(s) ? s : 'overview'
 })
 
 const menu = computed(() => [
+  { key: 'overview', label: t.value.overview },
   { key: 'profile', label: t.value.profile },
   ...SECTION_KEYS.map(key => ({ key, label: SECTIONS[key].label[lang.value] })),
+  { key: 'account', label: t.value.account },
 ])
-const title = computed(() => menu.value.find(m => m.key === current.value)!.label)
+const title = computed(() => current.value === 'overview'
+  ? t.value.overviewTitle
+  : menu.value.find(m => m.key === current.value)!.label)
 
 async function logout() {
   await clear()
@@ -31,7 +37,7 @@ useHead({ title: () => `${t.value.edit}: ${title.value}` })
     <header class="flex flex-wrap items-center justify-between gap-3 border-b border-(--line) pb-4">
       <h1 class="text-2xl font-bold">{{ t.myContent }}</h1>
       <div class="flex flex-wrap gap-2">
-        <UButton to="/" color="neutral" variant="ghost">{{ t.viewPortfolio }}</UButton>
+        <UButton :to="`/u/${user?.username}`" color="neutral" variant="ghost">{{ t.viewPortfolio }}</UButton>
         <UButton to="/cv" variant="soft" icon="i-lucide-file-text">{{ t.viewCv }}</UButton>
         <UButton href="/api/admin/export" external color="neutral" variant="ghost" icon="i-lucide-database-backup">{{ t.backup }}</UButton>
         <UButton color="neutral" variant="ghost" @click="logout">{{ t.signOut }}</UButton>
@@ -44,7 +50,7 @@ useHead({ title: () => `${t.value.edit}: ${title.value}` })
         <NuxtLink
           v-for="m in menu"
           :key="m.key"
-          :to="{ query: { s: m.key } }"
+          :to="{ query: m.key === 'overview' ? {} : { s: m.key } }"
           :aria-current="current === m.key ? 'page' : undefined"
           class="rounded-md px-3 py-2"
           :class="current === m.key ? 'bg-(--chip-bg) font-semibold text-(--chip-text)' : 'hover:bg-(--desk)'"
@@ -56,7 +62,9 @@ useHead({ title: () => `${t.value.edit}: ${title.value}` })
       <main class="min-w-0">
         <h2 class="mb-4 text-xl font-semibold">{{ title }}</h2>
         <Suspense :key="current">
-          <ProfileForm v-if="current === 'profile'" />
+          <VersionOverview v-if="current === 'overview'" />
+          <ProfileForm v-else-if="current === 'profile'" />
+          <AccountForm v-else-if="current === 'account'" />
           <SectionEditor v-else :section="current" />
           <template #fallback>
             <p class="text-(--muted)">{{ t.loading }}</p>

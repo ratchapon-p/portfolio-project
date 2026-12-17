@@ -1,7 +1,7 @@
-// สำรองข้อมูลทั้งหมดเป็นไฟล์ JSON
+// สำรองข้อมูลของตัวเองเป็นไฟล์ JSON
 export default defineEventHandler(async (event) => {
-  await requireUserSession(event)
-  const resume = await getResume()
+  const user = await requireUser(event)
+  const resume = await getResume(user.id)
   setHeader(event, 'Content-Disposition', 'attachment; filename="portfolio-backup.json"')
   return resume
 })

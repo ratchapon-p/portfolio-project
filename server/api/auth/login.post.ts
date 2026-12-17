@@ -36,6 +36,8 @@ export default defineEventHandler(async (event) => {
   }
 
   attempts.delete(ip)
-  await setUserSession(event, { user: { email } })
+  // รหัสผ่านนี้เป็นของเจ้าของระบบเท่านั้น สมาชิกคนอื่นเข้าด้วย Google
+  await connectDb()
+  await signIn(event, await ensureOwner())
   return { ok: true }
 })

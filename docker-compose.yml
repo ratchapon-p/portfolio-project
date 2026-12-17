@@ -1,7 +1,7 @@
 # HTTPS และโดเมนจัดการโดย nginx กลางบน server (ดู deploy/nginx.conf)
 services:
   portfolio:
-    image: localhost:5000/portfolio-project:1.0.2
+    image: localhost:5000/portfolio-project:1.0.3
     container_name: portfolio
     restart: unless-stopped
     ports:

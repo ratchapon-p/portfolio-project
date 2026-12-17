@@ -1,5 +1,4 @@
 export default defineEventHandler(async (event) => {
-  await requireUserSession(event)
-  await connectDb()
-  return getProfile()
+  const user = await requireUser(event)
+  return getProfile(user.id)
 })
