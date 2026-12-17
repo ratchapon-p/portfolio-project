@@ -1,0 +1,17 @@
+# ห้ามมีความลับหรือข้อมูลส่วนตัวเข้าไปใน image
+.env
+.env.*
+scripts
+node_modules
+.nuxt
+.output
+.data
+dist
+.git
+*.log
+*.md
+.DS_Store
+Dockerfile
+docker-compose.yml
+secrets
+deploy

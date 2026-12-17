@@ -1,0 +1,56 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+@import "@fontsource/sarabun/thai-300.css";
+@import "@fontsource/sarabun/latin-300.css";
+@import "@fontsource/sarabun/thai-400.css";
+@import "@fontsource/sarabun/latin-400.css";
+@import "@fontsource/sarabun/thai-600.css";
+@import "@fontsource/sarabun/latin-600.css";
+@import "@fontsource/sarabun/thai-700.css";
+@import "@fontsource/sarabun/latin-700.css";
+
+@theme static {
+  --font-sans: "Sarabun", ui-sans-serif, system-ui, sans-serif;
+
+  --color-pen-50: #eef2ff;
+  --color-pen-100: #dfe6ff;
+  --color-pen-200: #c2cdff;
+  --color-pen-300: #9aabff;
+  --color-pen-400: #6b7ff5;
+  --color-pen-500: #3b55e0;
+  --color-pen-600: #2c41c4;
+  --color-pen-700: #24359e;
+  --color-pen-800: #202f7c;
+  --color-pen-900: #1d2960;
+  --color-pen-950: #12183a;
+}
+
+:root {
+  --ink: #15211f;
+  --muted: #56645f;
+  --line: #d8dfdc;
+  --paper: #ffffff;
+  --desk: #eef1f0;
+  --accent-text: var(--color-pen-700);
+  --chip-bg: var(--color-pen-50);
+  --chip-text: var(--color-pen-800);
+  --band: var(--color-pen-700);
+}
+
+.dark {
+  --ink: #e5ebe9;
+  --muted: #9dada7;
+  --line: #2c3735;
+  --paper: #101615;
+  --desk: #1b2321;
+  --accent-text: var(--color-pen-300);
+  --chip-bg: var(--color-pen-950);
+  --chip-text: var(--color-pen-200);
+  --band: var(--color-pen-900);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
